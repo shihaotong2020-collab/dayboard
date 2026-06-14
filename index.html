@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Dayboard - Team Brainstorm Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark"><i></i><i></i><i></i></span><span>dayboard</span></div>
+    <button class="workspace-switch" type="button"><span class="team-avatar">PX</span><span><strong>Pixel Forge</strong><small>Design engineering</small></span><i data-icon="chevron-down"></i></button>
+    <nav class="nav" aria-label="Workspace navigation">
+      <p>Workspace</p>
+      <button class="nav-item active" type="button" data-view="Today"><span data-icon="home"></span>Today</button>
+      <button class="nav-item" type="button" data-view="Calendar"><span data-icon="calendar"></span>Calendar</button>
+      <button class="nav-item" type="button" data-view="All ideas"><span data-icon="spark"></span>All ideas <b id="ideaCount">12</b></button>
+      <p>Tools</p>
+      <button class="nav-item tool-doc" type="button" data-filter="doc"><span data-icon="doc"></span>Documents</button>
+      <button class="nav-item tool-sheet" type="button" data-filter="sheet"><span data-icon="sheet"></span>Spreadsheets</button>
+      <button class="nav-item tool-slide" type="button" data-filter="slide"><span data-icon="slide"></span>Presentations</button>
+      <button class="nav-item tool-note" type="button" data-filter="note"><span data-icon="note"></span>Sticky notes</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="team-status"><div class="avatar-stack"><span>AR</span><span>MK</span><span>JL</span><span>+3</span></div><p><strong>6 teammates</strong><small>3 active now</small></p></div>
+      <button class="nav-item" type="button" data-view="Settings"><span data-icon="settings"></span>Workspace settings</button>
+      <div class="profile"><span class="avatar coral">AR</span><span><strong>Alex Rivera</strong><small>Facilitator</small></span><button aria-label="Profile options">...</button></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><span data-icon="menu"></span></button>
+      <label class="search"><span data-icon="search"></span><input id="searchInput" type="search" placeholder="Search ideas, docs, and teammates..."><kbd>⌘ K</kbd></label>
+      <div class="top-actions">
+        <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications"><span data-icon="bell"></span><i></i></button>
+        <button class="share-button" id="shareButton" type="button"><span data-icon="users"></span>Share</button>
+        <button class="primary-button" id="quickCaptureButton" type="button"><span data-icon="plus"></span>Quick capture</button>
+      </div>
+    </header>
+
+    <section class="date-bar">
+      <button class="date-arrow" id="previousWeek" type="button" aria-label="Previous week"><span data-icon="chevron-left"></span></button>
+      <div class="date-track" id="dateTrack"></div>
+      <button class="date-arrow" id="nextWeek" type="button" aria-label="Next week"><span data-icon="chevron-right"></span></button>
+      <button class="today-button" id="todayButton" type="button">Today</button>
+    </section>
+
+    <div class="content">
+      <section class="welcome">
+        <div><p class="eyebrow" id="dateEyebrow">Sunday, June 14</p><h1 id="dayTitle">Good morning, Pixel Forge</h1><p id="daySummary">A clear space for today's best thinking.</p></div>
+        <div class="activity-status"><span class="pulse"></span><span><strong>3 teammates</strong><small>working in this day</small></span><div class="avatar-stack"><span>AR</span><span>MK</span><span>JL</span></div></div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card"><span class="summary-icon purple" data-icon="spark"></span><div><strong id="totalIdeas">12</strong><small>Ideas captured</small></div><em>+5 today</em></article>
+        <article class="summary-card"><span class="summary-icon blue" data-icon="folder"></span><div><strong id="totalFiles">4</strong><small>Working files</small></div><em>All synced</em></article>
+        <article class="summary-card"><span class="summary-icon green" data-icon="check"></span><div><strong>7</strong><small>Decisions made</small></div><em>58% complete</em></article>
+        <article class="summary-card focus-card"><span class="summary-icon orange" data-icon="target"></span><div><strong>Today's focus</strong><small>Refine onboarding concept</small></div><button id="editFocusButton" type="button">Edit</button></article>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="board-column">
+          <div class="section-head">
+            <div><h2>Idea board</h2><p>Capture first. Organize together.</p></div>
+            <div class="section-actions">
+              <div class="filter-pills" id="filterPills"><button class="active" data-filter="all">All</button><button data-filter="note">Notes</button><button data-filter="file">Files</button></div>
+              <button class="outline-button" id="addNoteButton" type="button"><span data-icon="plus"></span>Add note</button>
+            </div>
+          </div>
+          <div class="board" id="board"></div>
+        </div>
+
+        <aside class="right-column">
+          <section class="panel create-panel">
+            <div class="panel-head"><div><h2>Create new</h2><p>Start with the right tool</p></div><span data-icon="plus-circle"></span></div>
+            <div class="tool-grid">
+              <button data-create="doc" type="button"><span class="doc" data-icon="doc"></span><strong>Doc</strong><small>Write together</small></button>
+              <button data-create="sheet" type="button"><span class="sheet" data-icon="sheet"></span><strong>Sheet</strong><small>Organize data</small></button>
+              <button data-create="slide" type="button"><span class="slide" data-icon="slide"></span><strong>Slides</strong><small>Tell the story</small></button>
+              <button data-create="note" type="button"><span class="note" data-icon="note"></span><strong>Sticky</strong><small>Capture quickly</small></button>
+            </div>
+          </section>
+          <section class="panel timeline-panel">
+            <div class="panel-head"><div><h2>Today's activity</h2><p>Live team timeline</p></div><button class="text-button" id="viewActivityButton">View all</button></div>
+            <div class="timeline">
+              <div><span class="avatar purple-bg">MK</span><p><strong>Maya added 3 ideas</strong><small>Onboarding flow · 10:42 AM</small></p></div>
+              <div><span class="avatar blue-bg">JL</span><p><strong>Jordan updated a sheet</strong><small>Feature priorities · 9:18 AM</small></p></div>
+              <div><span class="avatar coral">AR</span><p><strong>You started the session</strong><small>Today · 8:55 AM</small></p></div>
+            </div>
+          </section>
+          <section class="panel decision-panel">
+            <div class="decision-art"><span data-icon="check"></span></div>
+            <div><p class="eyebrow">Latest decision</p><h3>Use progressive onboarding</h3><p>Start simple, then reveal advanced tools as the user explores.</p></div>
+            <button id="decisionButton" type="button">View decision log <span data-icon="arrow-right"></span></button>
+          </section>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <dialog class="modal" id="createModal">
+    <form method="dialog" id="createForm">
+      <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">Quick capture</p><h2 id="modalTitle">Add a sticky note</h2></div><button class="close-button" value="cancel" type="submit" aria-label="Close">×</button></div>
+      <label>Title<input id="itemTitleInput" required placeholder="Give this idea a clear title"></label>
+      <label id="detailLabel">Details<textarea id="itemDetailInput" required placeholder="What should the team know?"></textarea></label>
+      <div class="color-picker" id="colorPicker"><span>Note color</span><button class="yellow active" data-color="yellow" type="button"></button><button class="pink" data-color="pink" type="button"></button><button class="blue" data-color="blue" type="button"></button><button class="green" data-color="green" type="button"></button></div>
+      <button class="primary-button modal-submit" value="default" type="submit">Add to today's board</button>
+    </form>
+  </dialog>
+  <dialog class="editor-modal" id="editorModal">
+    <form method="dialog" id="editorForm">
+      <header class="editor-head">
+        <div class="editor-identity"><span id="editorIcon" data-icon="doc"></span><div><p id="editorType">Google Doc</p><input id="editorTitle" aria-label="Item title"></div></div>
+        <div class="editor-actions"><span class="saved-state"><i></i>Saved</span><button class="primary-button" id="saveEditorButton" value="default" type="submit">Save changes</button><button class="close-button" value="cancel" type="submit" aria-label="Close editor">×</button></div>
+      </header>
+      <div class="editor-toolbar" id="editorToolbar"><button type="button"><strong>B</strong></button><button type="button"><em>I</em></button><button type="button">H1</button><span></span><button type="button">☰</button><button type="button">• List</button></div>
+      <main class="editor-body">
+        <section class="doc-editor editor-view" id="docEditor"><textarea id="docContent" aria-label="Document content"></textarea></section>
+        <section class="sheet-editor editor-view" id="sheetEditor"><div class="formula-bar"><strong>fx</strong><input id="formulaInput" aria-label="Formula bar" placeholder="Select a cell"></div><div class="sheet-grid" id="sheetGrid"></div></section>
+        <section class="slide-editor editor-view" id="slideEditor"><div class="slide-thumbs"><button class="active" type="button"><span>1</span><i></i></button><button type="button"><span>2</span><i></i></button><button class="add-slide" type="button">+</button></div><div class="slide-stage"><div class="slide-canvas"><input id="slideHeading" aria-label="Slide heading"><textarea id="slideBody" aria-label="Slide body"></textarea><span class="slide-shape one"></span><span class="slide-shape two"></span></div></div></section>
+        <section class="note-editor editor-view" id="noteEditor"><div class="open-note yellow" id="openNote"><textarea id="noteContent" aria-label="Sticky note content"></textarea></div><div class="editor-colors" id="editorColors"><button class="yellow active" data-color="yellow" type="button"></button><button class="pink" data-color="pink" type="button"></button><button class="blue" data-color="blue" type="button"></button><button class="green" data-color="green" type="button"></button></div></section>
+      </main>
+    </form>
+  </dialog>
+  <div class="toast" id="toast"><span data-icon="check"></span><p><strong id="toastTitle">Saved</strong><small id="toastMessage">Your team can see it now.</small></p></div>
+  <script src="script.js"></script>
+</body>
+</html>
